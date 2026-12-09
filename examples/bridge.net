@@ -1,0 +1,9 @@
+* Balanced Wheatstone bridge: no current through the 1k bridge resistor R5
+* Expected: V(a) = 12 V, V(b) = V(c) = 6 V, I(R5) = 0 A
+V1 a 0 12
+R1 a b 1k
+R2 b 0 1k
+R3 a c 2k
+R4 c 0 2k
+R5 b c 1k
+.end

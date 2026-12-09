@@ -1,0 +1,7 @@
+* Voltage source feeding a node that also has a current sink
+* Expected: V(a) = 5 V, V(b) = 1 V, I(R1) = 4 mA, I(R2) = 2 mA
+V1 a 0 5
+R1 a b 1k
+I1 b 0 2m
+R2 b 0 500
+.end

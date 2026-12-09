@@ -1,0 +1,6 @@
+* Voltage divider: 12 V across 1 kOhm + 2 kOhm in series
+* Expected: V(out) = 8 V, I(R1) = I(R2) = 4 mA
+V1 in 0 12
+R1 in out 1k
+R2 out 0 2k
+.end

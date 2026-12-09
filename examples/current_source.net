@@ -1,0 +1,7 @@
+* 1 mA injected into a resistor network
+* Expected: V(n1) = 5/6 V, V(n2) = 1/2 V
+I1 0 n1 1m
+R1 n1 0 1k
+R2 n1 n2 2k
+R3 n2 0 3k
+.end
