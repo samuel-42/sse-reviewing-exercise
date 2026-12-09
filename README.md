@@ -68,6 +68,38 @@ print(solution.element_powers["R1"])  # 0.016 W dissipated
 print(format_report(circuit, solution))
 ```
 
+## Running with Docker
+
+Build the runtime image:
+
+```bash
+docker build -t circuit-sim .
+```
+
+Run it (defaults to the voltage-divider example):
+
+```bash
+docker run --rm circuit-sim
+docker run --rm circuit-sim examples/bridge.net
+```
+
+Simulate your own netlist by mounting it read-only:
+
+```bash
+docker run --rm -v "$PWD/my-circuit.net:/data/my-circuit.net:ro" \
+    circuit-sim /data/my-circuit.net
+```
+
+Run the test suite (dev image with pytest):
+
+```bash
+docker build --target dev -t circuit-sim:dev .
+docker run --rm circuit-sim:dev
+```
+
+The runtime container runs as the unprivileged `nobody` user and exits with
+code 1 on invalid input.
+
 ## Netlist format
 
 One element per line: `NAME NODE+ NODE- VALUE`, where the first letter of
