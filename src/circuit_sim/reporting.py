@@ -31,8 +31,9 @@ _SI_PREFIXES: list[tuple[str, float]] = [
 def format_si(value: float, unit: str, precision: int = 4) -> str:
     """Format *value* with an SI prefix, e.g. ``0.004 A -> '4 mA'``.
 
-    The scaled value is kept in [1, 1000) where possible (engineering
-    notation); values below the smallest prefix fall back to the base unit.
+    The scaled value is kept in [1, 1000) where possible (engineering notation).
+    Values below the smallest prefix fall back to the base unit.
+    Values above the highest prefix still use this prefix.
     """
     magnitude = abs(value)
     for prefix, factor in _SI_PREFIXES:

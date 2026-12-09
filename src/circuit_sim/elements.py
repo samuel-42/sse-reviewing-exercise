@@ -77,3 +77,11 @@ class Circuit:
             nodes.add(element.node_pos)
             nodes.add(element.node_neg)
         return nodes
+
+    @property
+    def non_ground_nodes(self) -> set[str]:
+        """All node names referenced by any element, excluding ground."""
+        return self.nodes - {GROUND}
+
+
+__all__ = ["CircuitElement", "Resistor", "VoltageSource", "CurrentSource", "Circuit"]

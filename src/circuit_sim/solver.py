@@ -90,7 +90,7 @@ def check_ground_reference(circuit: Circuit) -> None:
             )
 
 
-def _stamp_resistor(matrix: np.ndarray, element: Resistor, index: dict) -> None:
+def _stamp_resistor(matrix: np.ndarray, element: Resistor, index: dict[str, int]) -> None:
     conductance = 1.0 / element.resistance
     pos = index.get(element.node_pos)
     neg = index.get(element.node_neg)
@@ -106,6 +106,11 @@ def _stamp_resistor(matrix: np.ndarray, element: Resistor, index: dict) -> None:
 def solve(circuit: Circuit) -> Solution:
     """Solve the DC operating point of *circuit* via Modified Nodal Analysis.
 
+    Note: The voltage of "dangling" nodes (nodes that are connected to the rest
+    of the circuit by only a single passive element) is forced to equal the
+    voltage of the node they are attached to. This yields a current of zero
+    through the dangling node. This behavior is intentional.
+
     Raises:
         FloatingCircuitError: If a subcircuit is not referenced to ground.
         SingularCircuitError: If the equations have no unique solution
@@ -115,7 +120,7 @@ def solve(circuit: Circuit) -> Solution:
     check_ground_reference(circuit)
 
     elements: list[CircuitElement] = circuit.elements
-    nodes = sorted(circuit.nodes - {GROUND})
+    nodes = sorted(circuit.non_ground_nodes)
     node_index = {name: i for i, name in enumerate(nodes)}
     n_nodes = len(nodes)
     n_sources = sum(isinstance(el, VoltageSource) for el in elements)
